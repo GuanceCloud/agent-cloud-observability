@@ -16,7 +16,7 @@
 ## 接入准备
 
 1. **开启 Gemini Enterprise 可观测性**：在目标应用或智能体的可观测性配置中开启 OpenTelemetry 链路追踪与日志采集，确认单次对话能够生成 `StreamAssist` 活动日志、Cloud Trace Span 和模型推理日志。如需在 Agent 监测平台中查看问答正文，再按需开启提示词输入与响应输出日志。身份字段以源端日志实际提供的内容为准。[Gemini Enterprise 可观测性配置](https://docs.cloud.google.com/gemini/enterprise/docs/manage-observability-settings)
-2. **获取 Agent 监测接入参数**：在目标 Agent 监测平台的接入配置中选择 **AgentScope**，填写实例名称并获取 Endpoint、X-Token、Agent ID 和 Agent Name。将 X-Token 存入 Google Secret Manager，部署 Cloud Run 时按明确的数字版本引用该 Secret。[Cloud Run Secret 配置](https://docs.cloud.google.com/run/docs/configuring/services/secrets)
+2. **获取 Agent 监测接入参数**：在目标 Agent 监测平台的接入配置中选择 **Gemini Enterprise**，填写实例名称并获取 Endpoint、X-Token、Agent ID 和 Agent Name。将 X-Token 存入 Google Secret Manager，部署 Cloud Run 时按明确的数字版本引用该 Secret。[Cloud Run Secret 配置](https://docs.cloud.google.com/run/docs/configuring/services/secrets)
 3. **准备 Google Cloud 资源与镜像**：在 Gemini Enterprise 所在的 Google Cloud 项目中启用 Cloud Run、Pub/Sub、Cloud Trace、Cloud Logging、Cloud Storage 和 Secret Manager API，准备好 Pub/Sub Topic、专用的私有 Cloud Storage 回执存储桶，以及相互独立的 Cloud Run 运行服务账号和 Pub/Sub 推送服务账号，并将构建好的镜像推送至 Cloud Run 有权拉取的镜像仓库。
 
 ### 权限清单
@@ -39,8 +39,8 @@ Cloud Run 运行服务账号通过 Application Default Credentials（ADC）调�
 | `GCP_PROJECT` | 环境变量文件 | 目标 Google Cloud 项目 ID |
 | `EXPECTED_SUBSCRIPTION` | 环境变量文件 | 同项目下将要创建的 Pub/Sub 订阅完整路径，用于校验推送来源 |
 | `OTLP_TRACE_ENDPOINT` | 环境变量文件 | Agent 监测 Endpoint 对应的 HTTPS 地址，路径固定为 `/v1/write/otel-llm` |
-| `AGENT_ID` | 环境变量文件 | AgentScope 接入配置中的 Agent ID |
-| `AGENT_NAME` | 环境变量文件 | AgentScope 接入配置中的 Agent Name |
+| `AGENT_ID` | 环境变量文件 | Gemini Enterprise 接入配置中的 Agent ID |
+| `AGENT_NAME` | 环境变量文件 | Gemini Enterprise 接入配置中的 Agent Name |
 | `DEDUP_BUCKET` | 环境变量文件 | 私有 Cloud Storage 回执存储桶名称 |
 | `OTLP_X_TOKEN` | `--set-secrets` | 通过 Secret Manager 数字版本注入的 X-Token |
 

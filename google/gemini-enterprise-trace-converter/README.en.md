@@ -16,7 +16,7 @@ The end-to-end pipeline is `Cloud Logging Sink → Pub/Sub (OIDC-authenticated P
 ## Prerequisites
 
 1. **Enable Gemini Enterprise observability**: Enable OpenTelemetry trace and log instrumentation on the target application or agent, and confirm that a single conversation produces `StreamAssist` activity logs, Cloud Trace spans, and model inference logs. Enable prompt input and response output logging as needed if you want to inspect Q&A content in Agent Monitoring. Identity fields depend on what the source logs provide. [Manage Gemini Enterprise Observability Settings](https://docs.cloud.google.com/gemini/enterprise/docs/manage-observability-settings)
-2. **Obtain Agent Monitoring ingestion settings**: In your target Agent Monitoring platform's onboarding settings, select **AgentScope**, enter an instance name, and obtain the Endpoint, X-Token, Agent ID, and Agent Name. Store the X-Token in Google Secret Manager and reference an explicit numeric secret version when deploying Cloud Run. [Configure Secrets in Cloud Run](https://docs.cloud.google.com/run/docs/configuring/services/secrets)
+2. **Obtain Agent Monitoring ingestion settings**: In your target Agent Monitoring platform's onboarding settings, select **Gemini Enterprise**, enter an instance name, and obtain the Endpoint, X-Token, Agent ID, and Agent Name. Store the X-Token in Google Secret Manager and reference an explicit numeric secret version when deploying Cloud Run. [Configure Secrets in Cloud Run](https://docs.cloud.google.com/run/docs/configuring/services/secrets)
 3. **Prepare Google Cloud resources and container image**: In the Google Cloud project hosting Gemini Enterprise, enable the Cloud Run, Pub/Sub, Cloud Trace, Cloud Logging, Cloud Storage, and Secret Manager APIs. Prepare a Pub/Sub topic, a dedicated private Cloud Storage receipt bucket, and separate service accounts for Cloud Run runtime and Pub/Sub push delivery. Push the built container image to a registry readable by Cloud Run.
 
 ### Permissions
@@ -39,8 +39,8 @@ Create `cloud-run.env.yaml` with values for your environment:
 | `GCP_PROJECT` | Env vars file | Target Google Cloud project ID |
 | `EXPECTED_SUBSCRIPTION` | Env vars file | Full path of the Pub/Sub subscription in the same project used to validate push requests |
 | `OTLP_TRACE_ENDPOINT` | Env vars file | HTTPS OTLP trace endpoint for Agent Monitoring, with the fixed path `/v1/write/otel-llm` |
-| `AGENT_ID` | Env vars file | Agent ID from the AgentScope onboarding configuration |
-| `AGENT_NAME` | Env vars file | Agent Name from the AgentScope onboarding configuration |
+| `AGENT_ID` | Env vars file | Agent ID from the Gemini Enterprise onboarding configuration |
+| `AGENT_NAME` | Env vars file | Agent Name from the Gemini Enterprise onboarding configuration |
 | `DEDUP_BUCKET` | Env vars file | Name of the private Cloud Storage receipt bucket |
 | `OTLP_X_TOKEN` | `--set-secrets` | X-Token injected via an explicit numeric Secret Manager version |
 
