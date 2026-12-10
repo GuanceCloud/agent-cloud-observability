@@ -1,0 +1,7 @@
+*
+!.gcloudignore
+!Dockerfile
+!requirements.txt
+!cloud.py
+!main.py
+!telemetry.py
